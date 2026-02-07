@@ -3,109 +3,20 @@
         <h2 class="text-xl font-bold text-gray-800">Dashboard</h2>
     </x-slot>
 
-    @if(session('show_card') && session('calon_mahasiswa_id'))
-        @php
-            $calonMahasiswa = \App\Models\CalonMahasiswa::with('programStudi.fakultas')->find(session('calon_mahasiswa_id'));
-        @endphp
-        
-        @if($calonMahasiswa)
-            <!-- Kartu Pendaftaran -->
-            <div class="mb-6">
-                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-lg shadow-xl overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-2xl font-bold text-white">
-                                <i class="fi fi-rs-diploma text-3xl mr-2"></i>
-                                Kartu Pendaftaran Mahasiswa Baru
-                            </h3>
-                            <button onclick="window.print()" class="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
-                                <i class="fi fi-rs-print mr-2"></i>Cetak
-                            </button>
-                        </div>
-                        
-                        <div class="bg-white rounded-lg p-6 text-gray-900">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <!-- Kode Pendaftaran -->
-                                <div class="col-span-2 text-center border-b pb-4">
-                                    <p class="text-sm text-gray-600 mb-1">Kode Pendaftaran</p>
-                                    <p class="text-4xl font-bold text-blue-600">{{ $calonMahasiswa->kode_pendaftaran }}</p>
-                                    <p class="text-sm text-gray-500 mt-2">Simpan kode ini untuk keperluan administrasi</p>
-                                </div>
-
-                                <!-- Data Pribadi -->
-                                <div>
-                                    <h4 class="font-semibold text-lg mb-3 text-blue-600">Data Pribadi</h4>
-                                    <div class="space-y-2">
-                                        <div>
-                                            <p class="text-xs text-gray-500">NIK</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->nik }}</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-gray-500">Nama Lengkap</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->nama_lengkap }}</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-gray-500">Tempat, Tanggal Lahir</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->tempat_lahir }}, {{ $calonMahasiswa->tanggal_lahir->format('d F Y') }}</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-gray-500">Jenis Kelamin</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Program Studi & Kontak -->
-                                <div>
-                                    <h4 class="font-semibold text-lg mb-3 text-blue-600">Program Studi</h4>
-                                    <div class="space-y-2">
-                                        <div>
-                                            <p class="text-xs text-gray-500">Program Studi</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->programStudi->nama_program_studi }}</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-gray-500">Fakultas</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->programStudi->fakultas->nama_fakultas }}</p>
-                                        </div>
-                                        <div class="mt-4">
-                                            <p class="text-xs text-gray-500">Email</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->email }}</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-gray-500">No HP</p>
-                                            <p class="font-medium">{{ $calonMahasiswa->no_hp }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Status -->
-                                <div class="col-span-2 text-center border-t pt-4 mt-4">
-                                    <p class="text-sm text-gray-600 mb-2">Status Pendaftaran</p>
-                                    @if($calonMahasiswa->status === 'diterima')
-                                        <span class="inline-block px-6 py-2 text-lg font-semibold rounded-full bg-green-100 text-green-800">
-                                            ✓ Diterima
-                                        </span>
-                                    @elseif($calonMahasiswa->status === 'ditolak')
-                                        <span class="inline-block px-6 py-2 text-lg font-semibold rounded-full bg-red-100 text-red-800">
-                                            ✗ Ditolak
-                                        </span>
-                                    @else
-                                        <span class="inline-block px-6 py-2 text-lg font-semibold rounded-full bg-yellow-100 text-yellow-800">
-                                            ⏳ Menunggu Verifikasi
-                                        </span>
-                                    @endif
-                                    <p class="text-xs text-gray-500 mt-2">Pantau status pendaftaran Anda secara berkala</p>
-                                </div>
-                            </div>
-                        </div>
+    <!-- Dashboard untuk User/Mahasiswa -->
+    @if(Auth::user()->role === 'user')
+        @if(session('success'))
+            <div class="mb-6 bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
+                <div class="flex items-center">
+                    <i class="fi fi-rs-check-circle text-2xl text-green-600 mr-3"></i>
+                    <div>
+                        <h3 class="text-lg font-semibold text-green-800">Pendaftaran Berhasil!</h3>
+                        <p class="text-sm text-green-700">{{ session('success') }}</p>
                     </div>
                 </div>
             </div>
         @endif
-    @endif
 
-    <!-- Dashboard untuk User/Mahasiswa -->
-    @if(Auth::user()->role === 'user')
         @php
             $calonMahasiswa = \App\Models\CalonMahasiswa::where('user_id', Auth::id())->with('programStudi.fakultas', 'pembayaran')->first();
         @endphp
