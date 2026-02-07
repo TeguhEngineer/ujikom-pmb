@@ -111,6 +111,47 @@
                 <span class="ml-3 font-medium">Pembayaran</span>
             </a>
         </div>
+
+        <!-- Laporan Dropdown -->
+        <div x-data="{ open: {{ request()->is('laporan*') ? 'true' : 'false' }} }" class="flex flex-col mr-4">
+            <div class="flex items-center">
+                @if (request()->is('laporan*'))
+                    <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
+                @endif
+
+                <button @click="open = !open"
+                    class="flex items-center flex-1 px-4 py-3 {{ request()->is('laporan*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3 relative">
+                    <i class="fi fi-rs-chart-pie text-lg leading-none relative top-0.5"></i>
+                    <span class="ml-3 font-medium">Laporan</span>
+                    <i class="fi text-2xl transition-all duration-200 ml-auto absolute right-4 top-1/2 -translate-y-1/3"
+                        :class="open ? 'fi-rs-angle-small-up' : 'fi-rs-angle-small-down'"></i>
+                </button>
+            </div>
+
+            <div x-show="open" x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 transform -translate-y-2"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 transform translate-y-0"
+                x-transition:leave-end="opacity-0 transform -translate-y-2" class="ml-8 mt-1.5 space-y-1">
+
+                <!-- Submenu Laporan Pendaftaran -->
+                <a href="{{ route('laporan.pendaftaran') }}"
+                    class="flex items-center px-4 py-2 {{ request()->is('laporan/pendaftaran*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">
+                    <i
+                        class="fi fi-{{ request()->is('laporan/pendaftaran*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
+                    <span class="ml-3 font-medium">Pendaftaran</span>
+                </a>
+
+                <!-- Submenu Laporan Pembayaran -->
+                <a href="{{ route('laporan.pembayaran') }}"
+                    class="flex items-center px-4 py-2 {{ request()->is('laporan/pembayaran*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">
+                    <i
+                        class="fi fi-{{ request()->is('laporan/pembayaran*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
+                    <span class="ml-3 font-medium">Pembayaran</span>
+                </a>
+            </div>
+        </div>
     @endif
 
     <!-- Pembayaran (User Only - jika status diterima) -->

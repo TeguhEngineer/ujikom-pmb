@@ -8,6 +8,7 @@ use App\Http\Controllers\ProgramStudiController;
 use App\Http\Controllers\CalonMahasiswaController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PembayaranAdminController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\RegisterCalonMahasiswaController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,6 +35,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('/pendaftaran', CalonMahasiswaController::class);
         Route::patch('/pendaftaran/{id}/status', [CalonMahasiswaController::class, 'updateStatus'])->name('pendaftaran.updateStatus');
         Route::resource('/pembayaran-admin', PembayaranAdminController::class);
+        
+        // Laporan routes
+        Route::get('/laporan/pendaftaran', [LaporanController::class, 'pendaftaran'])->name('laporan.pendaftaran');
+        Route::get('/laporan/pembayaran', [LaporanController::class, 'pembayaran'])->name('laporan.pembayaran');
     });
 
     // User & Admin routes
