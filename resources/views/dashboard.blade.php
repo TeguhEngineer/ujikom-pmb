@@ -20,7 +20,7 @@
                 <div class="mt-4 flex items-center text-sm">
                     <span class="text-gray-500">Administrator: {{ \App\Models\User::where('role', 'administrator')->count() }}</span>
                     <span class="mx-2 text-gray-400">|</span>
-                    <span class="text-gray-500">Operator: {{ \App\Models\User::where('role', 'operator')->count() }}</span>
+                    <span class="text-gray-500">User: {{ \App\Models\User::where('role', 'user')->count() }}</span>
                 </div>
             </div>
         </div>

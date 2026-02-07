@@ -17,7 +17,7 @@ class OperatorMiddleware
             return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
         }
 
-        if (!in_array(auth()->user()->role, ['administrator', 'operator'])) {
+        if (!in_array(auth()->user()->role, ['administrator', 'user'])) {
             abort(403, 'Unauthorized. Anda tidak memiliki akses ke halaman ini.');
         }
 

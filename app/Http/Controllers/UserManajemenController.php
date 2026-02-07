@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\UsersExport;
+// use App\Exports\UsersExport;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
-use Maatwebsite\Excel\Facades\Excel;
+// use Maatwebsite\Excel\Facades\Excel;
 
 class UserManajemenController extends Controller
 {
@@ -48,7 +48,7 @@ class UserManajemenController extends Controller
                 'email' => 'required|email|unique:users,email',
                 'password' => 'required|confirmed|min:8',
                 'telepon' => 'nullable|numeric|digits_between:11,13|unique:users,telepon',
-                'role' => 'required|in:administrator,operator',
+                'role' => 'required|in:administrator,user',
             ], [
                 'name.required' => 'Nama tidak boleh kosong',
                 'email.required' => 'Email tidak boleh kosong',
@@ -105,7 +105,7 @@ class UserManajemenController extends Controller
                 'name' => 'required|string|max:100',
                 'email' => 'required|email|unique:users,email,' . $id,
                 'telepon' => 'nullable|numeric|digits_between:11,13|unique:users,telepon,' . $id,
-                'role' => 'required|in:administrator,operator',
+                'role' => 'required|in:administrator,user',
             ], [
                 'name.required' => 'Nama tidak boleh kosong',
                 'email.required' => 'Email tidak boleh kosong',
@@ -142,8 +142,9 @@ class UserManajemenController extends Controller
         return back()->with('success', 'Data user ' . "$nama" . ' berhasil dihapus.');
     }
 
-    public function exportExcel()
-    {
-        return Excel::download(new UsersExport, 'users.xlsx');
-    }
+    // Temporary disabled - requires maatwebsite/excel package
+    // public function exportExcel()
+    // {
+    //     return Excel::download(new UsersExport, 'users.xlsx');
+    // }
 }

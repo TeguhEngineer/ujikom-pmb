@@ -16,12 +16,12 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     // Admin only routes
     Route::middleware('admin')->group(function () {
-        Route::get('user/export-xls', [UserManajemenController::class, 'exportExcel'])->name('user.export-xls');
+        // Route::get('user/export-xls', [UserManajemenController::class, 'exportExcel'])->name('user.export-xls');
         Route::resource('/user-manajemen', UserManajemenController::class);
     });
 
-    // Operator & Admin routes
-    Route::middleware('operator')->group(function () {
+    // User & Admin routes
+    Route::middleware('user')->group(function () {
         Route::resource('/produk', ProdukController::class);
     });
 

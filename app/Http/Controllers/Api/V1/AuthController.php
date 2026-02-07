@@ -57,7 +57,7 @@ class AuthController extends Controller
             ]);
 
             $validated['password'] = Hash::make($validated['password']);
-            $validated['role'] = 'operator'; // Auto set role to operator
+            $validated['role'] = 'user'; // Auto set role to user
             
             $user = User::create($validated);
 

@@ -28,11 +28,11 @@ class DatabaseSeeder extends Seeder
                 'role' => 'administrator'
             ],
             [
-                'name' => 'Operator',
-                'email' => 'operator@gmail.com',
+                'name' => 'User',
+                'email' => 'user@gmail.com',
                 'password' => bcrypt('password'),
                 'telepon'  => '08123456789',
-                'role' => 'operator'
+                'role' => 'user'
             ]
         ]);
     }

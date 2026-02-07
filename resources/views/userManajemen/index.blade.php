@@ -142,8 +142,8 @@
                                     <option selected disabled>-- Pilih Role --</option>
                                     <option value="administrator"
                                         {{ old('role') == 'administrator' ? 'selected' : '' }}>Administrator</option>
-                                    <option value="operator" {{ old('role') == 'operator' ? 'selected' : '' }}>
-                                        Operator
+                                    <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>
+                                        User
                                     </option>
                                 </x-select-input>
                                 <x-error-message for="role" />
@@ -284,9 +284,9 @@
                                                             {{ old('role') == 'administrator' || $data->role == 'administrator' ? 'selected' : '' }}>
                                                             Administrator
                                                         </option>
-                                                        <option value="operator"
-                                                            {{ old('role') == 'operator' || $data->role == 'operator' ? 'selected' : '' }}>
-                                                            Operator
+                                                        <option value="user"
+                                                            {{ old('role') == 'user' || $data->role == 'user' ? 'selected' : '' }}>
+                                                            User
                                                         </option>
                                                     </x-select-input>
                                                     <x-error-message for="role" />

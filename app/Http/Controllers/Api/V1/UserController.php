@@ -48,7 +48,7 @@ class UserController extends Controller
                 'email' => 'required|email|unique:users,email',
                 'password' => 'required|min:8',
                 'telepon' => 'nullable|numeric|digits_between:11,13',
-                'role' => 'required|in:administrator,operator',
+                'role' => 'required|in:administrator,user',
             ]);
 
             $validated['password'] = Hash::make($validated['password']);
@@ -93,7 +93,7 @@ class UserController extends Controller
                 'name' => 'required|string|max:100',
                 'email' => 'required|email|unique:users,email,' . $id,
                 'telepon' => 'nullable|numeric|digits_between:11,13',
-                'role' => 'required|in:administrator,operator',
+                'role' => 'required|in:administrator,user',
             ]);
 
             $user->update($validated);
