@@ -15,7 +15,7 @@
         <div class="flex items-center space-x-1 md:space-x-2 relative" x-data="{ open: false }">
 
             {{-- Notifications Icon --}}
-            <div x-data="{ open: false }" class="relative">
+            {{-- <div x-data="{ open: false }" class="relative">
                 <button @click="open = !open" class="p-1.5 md:p-2 rounded-full hover:bg-gray-100 relative focus:outline-none">
                     <!-- Bell Icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none"
@@ -62,7 +62,7 @@
                         </a>
                     </div>
                 </div>
-            </div>
+            </div> --}}
 
             <!-- User Menu -->
             <div class="relative" x-data="{ open: false }">

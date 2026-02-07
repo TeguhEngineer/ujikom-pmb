@@ -352,179 +352,176 @@
     <!-- Statistics Cards (Admin Only) -->
     @if(Auth::user()->role === 'administrator')
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-        <!-- Total Users Card -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-600">Total Users</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ \App\Models\User::count() }}</p>
+            <!-- Total Pendaftar Card -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Pendaftar</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-2">{{ \App\Models\CalonMahasiswa::count() }}</p>
+                        </div>
+                        <div class="bg-indigo-100 rounded-full p-3">
+                            <i class="fi fi-rs-users text-2xl text-indigo-600"></i>
+                        </div>
                     </div>
-                    <div class="bg-indigo-100 rounded-full p-3">
-                        <i class="fi fi-rs-users text-2xl text-indigo-600"></i>
+                    <div class="mt-4 flex items-center text-sm">
+                        <span class="text-yellow-600">Pending: {{ \App\Models\CalonMahasiswa::where('status', 'pending')->count() }}</span>
+                        <span class="mx-2 text-gray-400">|</span>
+                        <span class="text-green-600">Diterima: {{ \App\Models\CalonMahasiswa::where('status', 'diterima')->count() }}</span>
                     </div>
                 </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-gray-500">Administrator: {{ \App\Models\User::where('role', 'administrator')->count() }}</span>
-                    <span class="mx-2 text-gray-400">|</span>
-                    <span class="text-gray-500">User: {{ \App\Models\User::where('role', 'user')->count() }}</span>
+            </div>
+
+            <!-- Total Program Studi Card -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Program Studi</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-2">{{ \App\Models\ProgramStudi::count() }}</p>
+                        </div>
+                        <div class="bg-green-100 rounded-full p-3">
+                            <i class="fi fi-rs-graduation-cap text-2xl text-green-600"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm">
+                        <span class="text-gray-500">{{ \App\Models\Fakultas::count() }} Fakultas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Pembayaran Card -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Pembayaran</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-2">{{ \App\Models\Pembayaran::count() }}</p>
+                        </div>
+                        <div class="bg-blue-100 rounded-full p-3">
+                            <i class="fi fi-rs-file-invoice-dollar text-2xl text-blue-600"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm">
+                        <span class="text-green-600">Lunas: {{ \App\Models\Pembayaran::where('status_pembayaran', 'lunas')->count() }}</span>
+                        <span class="mx-2 text-gray-400">|</span>
+                        <span class="text-yellow-600">Pending: {{ \App\Models\Pembayaran::where('status_pembayaran', 'pending')->count() }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Pendapatan Card -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Pendapatan</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-2">Rp {{ number_format(\App\Models\Pembayaran::where('status_pembayaran', 'lunas')->sum('jumlah_pembayaran'), 0, ',', '.') }}</p>
+                        </div>
+                        <div class="bg-yellow-100 rounded-full p-3">
+                            <i class="fi fi-rs-sack-dollar text-2xl text-yellow-600"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm">
+                        <span class="text-gray-500">Pembayaran lunas</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Total Products Card -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-600">Total Produk</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ \App\Models\Produk::count() }}</p>
-                    </div>
-                    <div class="bg-green-100 rounded-full p-3">
-                        <i class="fi fi-rs-box text-2xl text-green-600"></i>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-green-600 font-medium">
-                        <i class="fi fi-rs-check-circle text-xs"></i> Aktif
-                    </span>
-                </div>
-            </div>
-        </div>
 
-        <!-- Total Stock Card -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-600">Total Stok</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ number_format(\App\Models\Produk::sum('stock')) }}</p>
-                    </div>
-                    <div class="bg-blue-100 rounded-full p-3">
-                        <i class="fi fi-rs-boxes text-2xl text-blue-600"></i>
-                    </div>
+        <!-- Recent Activity Section (Admin Only) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Recent Pendaftaran -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Pendaftaran Terbaru</h3>
                 </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-gray-500">Unit produk tersedia</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Total Value Card -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-600">Total Nilai</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-2">Rp {{ number_format(\App\Models\Produk::sum(\DB::raw('price * stock')), 0, ',', '.') }}</p>
-                    </div>
-                    <div class="bg-yellow-100 rounded-full p-3">
-                        <i class="fi fi-rs-sack-dollar text-2xl text-yellow-600"></i>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center text-sm">
-                    <span class="text-gray-500">Nilai inventori</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Recent Activity Section (Admin Only) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Recent Products -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-semibold text-gray-800">Produk Terbaru</h3>
-            </div>
-            <div class="p-6">
-                @php
-                    $recentProducts = \App\Models\Produk::latest()->take(5)->get();
-                @endphp
-                
-                @if($recentProducts->count() > 0)
-                    <div class="space-y-4">
-                        @foreach($recentProducts as $product)
-                            <div class="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
-                                <div class="flex items-center space-x-3">
-                                    @if($product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="w-10 h-10 rounded object-cover">
-                                    @else
-                                        <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
-                                            <i class="fi fi-rs-box text-gray-400"></i>
+                <div class="p-6">
+                    @php
+                        $recentPendaftaran = \App\Models\CalonMahasiswa::with('programStudi')->latest()->take(5)->get();
+                    @endphp
+                    
+                    @if($recentPendaftaran->count() > 0)
+                        <div class="space-y-4">
+                            @foreach($recentPendaftaran as $mahasiswa)
+                                <div class="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                                            <i class="fi fi-rs-user text-indigo-600"></i>
                                         </div>
-                                    @endif
-                                    <div>
-                                        <p class="font-medium text-gray-900">{{ $product->name }}</p>
-                                        <p class="text-sm text-gray-500">Stok: {{ $product->stock }}</p>
+                                        <div>
+                                            <p class="font-medium text-gray-900">{{ $mahasiswa->nama_lengkap }}</p>
+                                            <p class="text-sm text-gray-500">{{ $mahasiswa->programStudi->nama_program_studi }}</p>
+                                        </div>
                                     </div>
+                                    @if($mahasiswa->status === 'pending')
+                                        <span class="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                    @elseif($mahasiswa->status === 'diterima')
+                                        <span class="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800">Diterima</span>
+                                    @else
+                                        <span class="text-xs px-2 py-1 rounded-full bg-red-100 text-red-800">Ditolak</span>
+                                    @endif
                                 </div>
-                                <span class="text-sm font-semibold text-indigo-600">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
-                            </div>
-                        @endforeach
-                    </div>
-                    <a href="{{ route('produk.index') }}" class="block mt-4 text-center text-sm text-indigo-600 hover:text-indigo-800 font-medium">
-                        Lihat Semua Produk →
-                    </a>
-                @else
-                    <div class="text-center py-8 text-gray-500">
-                        <i class="fi fi-rs-box text-4xl mb-2"></i>
-                        <p>Belum ada produk</p>
-                    </div>
-                @endif
+                            @endforeach
+                        </div>
+                        <a href="{{ route('pendaftaran.index') }}" class="block mt-4 text-center text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+                            Lihat Semua Pendaftaran →
+                        </a>
+                    @else
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fi fi-rs-users text-4xl mb-2"></i>
+                            <p>Belum ada pendaftaran</p>
+                        </div>
+                    @endif
+                </div>
             </div>
-        </div>
 
-        <!-- System Info -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-semibold text-gray-800">Informasi Sistem</h3>
-            </div>
-            <div class="p-6">
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between py-3 border-b border-gray-100">
-                        <div class="flex items-center space-x-3">
-                            <div class="bg-indigo-100 rounded-full p-2">
-                                <i class="fi fi-rs-laptop text-indigo-600"></i>
-                            </div>
-                            <span class="text-gray-700">Laravel Version</span>
-                        </div>
-                        <span class="font-semibold text-gray-900">{{ app()->version() }}</span>
-                    </div>
+            <!-- Recent Pembayaran -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Pembayaran Terbaru</h3>
+                </div>
+                <div class="p-6">
+                    @php
+                        $recentPembayaran = \App\Models\Pembayaran::with('calonMahasiswa')->latest()->take(5)->get();
+                    @endphp
                     
-                    <div class="flex items-center justify-between py-3 border-b border-gray-100">
-                        <div class="flex items-center space-x-3">
-                            <div class="bg-green-100 rounded-full p-2">
-                                <i class="fi fi-rs-code-simple text-green-600"></i>
-                            </div>
-                            <span class="text-gray-700">PHP Version</span>
+                    @if($recentPembayaran->count() > 0)
+                        <div class="space-y-4">
+                            @foreach($recentPembayaran as $pembayaran)
+                                <div class="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                            <i class="fi fi-rs-money text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-900">{{ $pembayaran->calonMahasiswa->nama_lengkap }}</p>
+                                            <p class="text-sm text-gray-500">Rp {{ number_format($pembayaran->jumlah_pembayaran, 0, ',', '.') }}</p>
+                                        </div>
+                                    </div>
+                                    @if($pembayaran->status_pembayaran === 'pending')
+                                        <span class="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                    @elseif($pembayaran->status_pembayaran === 'lunas')
+                                        <span class="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800">Lunas</span>
+                                    @else
+                                        <span class="text-xs px-2 py-1 rounded-full bg-red-100 text-red-800">Gagal</span>
+                                    @endif
+                                </div>
+                            @endforeach
                         </div>
-                        <span class="font-semibold text-gray-900">{{ phpversion() }}</span>
-                    </div>
-                    
-                    <div class="flex items-center justify-between py-3 border-b border-gray-100">
-                        <div class="flex items-center space-x-3">
-                            <div class="bg-blue-100 rounded-full p-2">
-                                <i class="fi fi-rs-database text-blue-600"></i>
-                            </div>
-                            <span class="text-gray-700">Database</span>
+                        <a href="{{ route('pembayaran-admin.index') }}" class="block mt-4 text-center text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+                            Lihat Semua Pembayaran →
+                        </a>
+                    @else
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fi fi-rs-money text-4xl mb-2"></i>
+                            <p>Belum ada pembayaran</p>
                         </div>
-                        <span class="font-semibold text-gray-900">{{ config('database.default') }}</span>
-                    </div>
-                    
-                    <div class="flex items-center justify-between py-3">
-                        <div class="flex items-center space-x-3">
-                            <div class="bg-purple-100 rounded-full p-2">
-                                <i class="fi fi-rs-shield-check text-purple-600"></i>
-                            </div>
-                            <span class="text-gray-700">Environment</span>
-                        </div>
-                        <span class="font-semibold text-gray-900">{{ app()->environment() }}</span>
-                    </div>
+                    @endif
                 </div>
             </div>
         </div>
-    </div>
     @endif
 
     @push('scripts')
