@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserManajemenController;
-use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\FakultasController;
 use App\Http\Controllers\ProgramStudiController;
 use App\Http\Controllers\CalonMahasiswaController;
@@ -43,7 +42,6 @@ Route::middleware('auth')->group(function () {
 
     // User & Admin routes
     Route::middleware('user')->group(function () {
-        Route::resource('/produk', ProdukController::class);
         Route::get('/mahasiswa/register', [RegisterCalonMahasiswaController::class, 'create'])->name('mahasiswa.register');
         Route::post('/mahasiswa/register', [RegisterCalonMahasiswaController::class, 'store'])->name('mahasiswa.register.store');
     });
@@ -59,4 +57,3 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
-require __DIR__ . '/test.php';

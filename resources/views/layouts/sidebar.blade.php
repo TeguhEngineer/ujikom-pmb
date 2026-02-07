@@ -35,14 +35,14 @@
 
     <!-- Data Master Dropdown (Admin Only) -->
     @if (Auth::user()->role === 'administrator')
-        <div x-data="{ open: {{ request()->is('produk*') || request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('prodi*') ? 'true' : 'false' }} }" class="flex flex-col mr-4">
+        <div x-data="{ open: {{ request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('prodi*') ? 'true' : 'false' }} }" class="flex flex-col mr-4">
             <div class="flex items-center">
-                @if (request()->is('produk*') || request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('prodi*'))
+                @if (request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('prodi*'))
                     <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
                 @endif
 
                 <button @click="open = !open"
-                    class="flex items-center flex-1 px-4 py-3 {{ request()->is('produk*') || request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('prodi*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3 relative">
+                    class="flex items-center flex-1 px-4 py-3 {{ request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('prodi*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3 relative">
                     <i class="fi fi-rs-database text-lg leading-none relative top-0.5"></i>
                     <span class="ml-3 font-medium">Data Master</span>
                     <i class="fi text-2xl transition-all duration-200 ml-auto absolute right-4 top-1/2 -translate-y-1/3"
@@ -57,13 +57,6 @@
                 x-transition:leave-start="opacity-100 transform translate-y-0"
                 x-transition:leave-end="opacity-0 transform -translate-y-2" class="ml-8 mt-1.5 space-y-1">
 
-                <!-- Submenu Produk -->
-                <a href="{{ route('produk.index') }}"
-                    class="flex items-center px-4 py-2 {{ request()->is('produk*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">
-                    <i
-                        class="fi fi-{{ request()->is('produk*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
-                    <span class="ml-3 font-medium">Produk</span>
-                </a>
                 <!-- Submenu Fakultas -->
                 <a href="{{ route('fakultas.index') }}"
                     class="flex items-center px-4 py-2 {{ request()->is('fakultas*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">

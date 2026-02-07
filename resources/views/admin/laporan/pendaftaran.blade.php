@@ -58,7 +58,7 @@
                     <p class="text-2xl font-bold text-red-600">{{ $stats['ditolak'] }}</p>
                 </div>
                 <div class="p-3 bg-red-100 rounded-lg">
-                    <i class="fi fi-rs-cross-circle text-xl text-red-600"></i>
+                    <i class="fi fi-rs-octagon-xmark text-xl text-red-600"></i>
                 </div>
             </div>
         </div>
