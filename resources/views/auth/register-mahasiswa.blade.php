@@ -31,9 +31,25 @@
 
         <!-- Email -->
         <div>
-            <x-input-label for="email" value="Email (Opsional)" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" />
+            <x-input-label for="email" value="Email" required />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
+
+        <!-- Password -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <x-input-label for="password" value="Password" required />
+                <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required />
+                <p class="text-xs text-gray-500 mt-1">Minimal 8 karakter</p>
+                <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            </div>
+
+            <div>
+                <x-input-label for="password_confirmation" value="Konfirmasi Password" required />
+                <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required />
+                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+            </div>
         </div>
 
         <!-- Tempat & Tanggal Lahir -->

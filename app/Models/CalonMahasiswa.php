@@ -9,6 +9,7 @@ class CalonMahasiswa extends Model
     protected $table = 'calon_mahasiswas';
     
     protected $fillable = [
+        'user_id',
         'kode_pendaftaran',
         'nik',
         'nama_lengkap',
@@ -32,6 +33,11 @@ class CalonMahasiswa extends Model
     public function programStudi()
     {
         return $this->belongsTo(ProgramStudi::class, 'program_studi_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public static function generateKodePendaftaran()

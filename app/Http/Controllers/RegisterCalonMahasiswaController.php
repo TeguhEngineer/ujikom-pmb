@@ -4,7 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\CalonMahasiswa;
 use App\Models\ProgramStudi;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -29,9 +33,10 @@ class RegisterCalonMahasiswaController extends Controller
                 'tanggal_lahir' => 'required|date|before:today',
                 'no_hp' => 'required|string|max:15',
                 'lulusan_tahun' => 'required|integer|min:1900|max:' . (date('Y') + 1),
-                'email' => 'nullable|email|max:100|unique:calon_mahasiswas,email',
+                'email' => 'required|email|max:100|unique:calon_mahasiswas,email|unique:users,email',
                 'nama_sekolah' => 'nullable|string|max:100',
                 'program_studi_id' => 'required|exists:program_studis,id',
+                'password' => 'required|string|min:8|confirmed',
             ], [
                 'nik.required' => 'NIK tidak boleh kosong',
                 'nik.size' => 'NIK harus 16 digit',
@@ -47,24 +52,54 @@ class RegisterCalonMahasiswaController extends Controller
                 'no_hp.required' => 'No HP tidak boleh kosong',
                 'lulusan_tahun.required' => 'Tahun lulusan tidak boleh kosong',
                 'lulusan_tahun.integer' => 'Tahun lulusan harus berupa angka',
+                'email.required' => 'Email tidak boleh kosong',
                 'email.email' => 'Format email tidak valid',
                 'email.unique' => 'Email sudah terdaftar',
                 'program_studi_id.required' => 'Program studi harus dipilih',
                 'program_studi_id.exists' => 'Program studi tidak valid',
+                'password.required' => 'Password tidak boleh kosong',
+                'password.min' => 'Password minimal 8 karakter',
+                'password.confirmed' => 'Konfirmasi password tidak cocok',
+            ]);
+
+            DB::beginTransaction();
+
+            // Create user account
+            $user = User::create([
+                'name' => $validateData['nama_lengkap'],
+                'email' => $validateData['email'],
+                'telepon' => $validateData['no_hp'],
+                'password' => Hash::make($validateData['password']),
+                'role' => 'user',
             ]);
 
             // Generate kode pendaftaran
             $validateData['kode_pendaftaran'] = 'PMB' . date('Y') . str_pad(CalonMahasiswa::count() + 1, 4, '0', STR_PAD_LEFT);
+            $validateData['user_id'] = $user->id;
+
+            // Remove password from data before creating calon mahasiswa
+            unset($validateData['password']);
+            unset($validateData['password_confirmation']);
 
             $calonMahasiswa = CalonMahasiswa::create($validateData);
 
-            return redirect()->route('register.mahasiswa.success', $calonMahasiswa->id)
-                ->with('success', 'Pendaftaran berhasil! Kode pendaftaran Anda: ' . $validateData['kode_pendaftaran']);
+            DB::commit();
+
+            // Auto login
+            Auth::login($user);
+
+            return redirect()->route('dashboard')
+                ->with('success', 'Pendaftaran berhasil! Kode pendaftaran Anda: ' . $validateData['kode_pendaftaran'])
+                ->with('show_card', true)
+                ->with('calon_mahasiswa_id', $calonMahasiswa->id);
+
         } catch (ValidationException $e) {
+            DB::rollBack();
             return back()
                 ->withErrors($e->validator)
                 ->withInput();
         } catch (\Throwable $th) {
+            DB::rollBack();
             Log::error('Error saat pendaftaran: ' . $th->getMessage());
             return back()->with('error', 'Gagal melakukan pendaftaran: ' . $th->getMessage())->withInput();
         }
