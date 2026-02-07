@@ -1,224 +1,244 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Penerimaan Mahasiswa Baru (PMB)
 
-# Laravel 11 Basecode Template
+Aplikasi web untuk mengelola proses penerimaan mahasiswa baru secara digital, dibangun dengan Laravel 11 dan TailwindCSS.
 
-Template basecode Laravel 11 dengan TailwindCSS, authentication, role-based access control, dan API support.
+## 📋 Deskripsi
 
-## Fitur
+Sistem PMB adalah aplikasi berbasis web yang memfasilitasi proses pendaftaran mahasiswa baru secara online. Sistem ini memungkinkan calon mahasiswa untuk mendaftar, melakukan pembayaran, dan memantau status pendaftaran mereka. Administrator dapat mengelola data pendaftaran, verifikasi pembayaran, dan menghasilkan laporan.
 
-### Authentication & Authorization
+## ✨ Fitur Utama
+
+### Untuk Calon Mahasiswa
+- ✅ Pendaftaran online dengan formulir lengkap
+- ✅ Upload bukti pembayaran (JPG, PNG, PDF)
+- ✅ Tracking status pendaftaran real-time
+- ✅ Dashboard informasi pendaftaran
+- ✅ Manajemen profil pengguna
+
+### Untuk Administrator
+- ✅ Dashboard statistik dan aktivitas terbaru
+- ✅ Manajemen master data (Fakultas & Program Studi)
+- ✅ Verifikasi pendaftaran calon mahasiswa
+- ✅ Konfirmasi pembayaran dengan preview bukti
+- ✅ Laporan pendaftaran dengan filter lengkap
+- ✅ Laporan pembayaran dan pendapatan
+- ✅ Export laporan ke PDF (print-friendly)
+- ✅ Manajemen user dan role
+
+### Fitur Teknis
 - ✅ Authentication dengan Laravel Breeze
-- ✅ Role-based middleware (Administrator & Operator)
-- ✅ Activity logging untuk audit trail
-- ✅ Protected routes dengan middleware
-
-### CRUD Features
-- ✅ User Management (Admin only)
-  - Create, Read, Update, Delete users
-  - Export to Excel
-  - Search & pagination
-- ✅ Product Management (Admin & Operator)
-  - CRUD dengan image upload
-  - Image storage management
-  - Search & pagination
-  - Clean code dengan Form Requests
-
-### API Support
-- ✅ RESTful API dengan versioning (v1)
-- ✅ Laravel Sanctum authentication
-- ✅ API Resources & Collections
-- ✅ Rate limiting
-- ✅ Endpoints:
-  - Authentication (login, register, logout)
-  - User management
-  - Product management
-
-### UI/UX
-- ✅ TailwindCSS styling
-- ✅ Responsive sidebar navigation
+- ✅ Role-based access control (Administrator & User)
+- ✅ Stored procedures untuk query kompleks
+- ✅ Auto-generate kode pendaftaran & pembayaran
+- ✅ File upload dengan validasi
+- ✅ Responsive design dengan TailwindCSS
 - ✅ Modal-based forms
 - ✅ Toast notifications
-- ✅ Error handling & validation messages
 
-## Installation
+## 🛠️ Teknologi
 
-### Requirements
+- **Framework:** Laravel 11
+- **Frontend:** TailwindCSS, Alpine.js
+- **Database:** MySQL 8.0 / MariaDB 10.3+
+- **PHP:** 8.2+
+- **Node.js:** 16.x+
+
+## 📦 Instalasi
+
+### Persyaratan Sistem
 - PHP >= 8.2
 - Composer
 - Node.js & NPM
-- SQLite/MySQL/PostgreSQL
+- MySQL 8.0 atau MariaDB 10.3+
 
-### Setup
+### Langkah Instalasi
 
-1. Clone repository
+1. **Clone repository**
 ```bash
 git clone <repository-url>
-cd basecode-laravel11-tailwind
+cd pmb
 ```
 
-2. Install dependencies
+2. **Install dependencies**
 ```bash
 composer install
 npm install
 ```
 
-3. Setup environment
+3. **Setup environment**
 ```bash
 copy .env.example .env
 php artisan key:generate
 ```
 
-4. Configure database di `.env`
+4. **Konfigurasi database di `.env`**
 ```env
-DB_CONNECTION=sqlite
-# atau untuk MySQL:
-# DB_CONNECTION=mysql
-# DB_HOST=127.0.0.1
-# DB_PORT=3306
-# DB_DATABASE=your_database
-# DB_USERNAME=your_username
-# DB_PASSWORD=your_password
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pmb_database
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
-5. Run migrations & seeders
+5. **Buat database**
 ```bash
-php artisan migrate --seed
+mysql -u root -p
+CREATE DATABASE pmb_database;
+exit;
 ```
 
-6. Create storage link
+6. **Run migrations**
+```bash
+php artisan migrate
+```
+
+7. **Import stored procedures**
+```bash
+mysql -u root -p pmb_database < database/stored_procedures.sql
+```
+
+8. **Seed data (opsional)**
+```bash
+php artisan db:seed
+```
+
+9. **Create storage link**
 ```bash
 php artisan storage:link
 ```
 
-7. Build assets
+10. **Build assets**
 ```bash
-npm run dev
+npm run build
 ```
 
-8. Start development server
+11. **Start development server**
 ```bash
 php artisan serve
 ```
 
-## Default Users
+Aplikasi dapat diakses di: `http://localhost:8000`
+
+## 👤 Default Users
 
 Setelah seeding, gunakan kredensial berikut:
 
 **Administrator:**
-- Email: administrator@gmail.com
+- Email: admin@gmail.com
 - Password: password
 
-**Operator:**
-- Email: operator@gmail.com
+**Calon Mahasiswa (Sample):**
+- Email: budi@gmail.com
 - Password: password
 
-## API Documentation
+## 📊 Struktur Database
 
-### Base URL
-```
-http://localhost:8000/api/v1
-```
+### Tabel Utama
 
-### Authentication
+**users**
+- Menyimpan data pengguna (admin & calon mahasiswa)
+- Role: administrator, user
 
-**Login**
-```http
-POST /api/v1/login
-Content-Type: application/json
+**fakultas**
+- Master data fakultas
+- Relasi: hasMany program_studis
 
-{
-  "email": "administrator@gmail.com",
-  "password": "password"
-}
-```
+**program_studis**
+- Master data program studi
+- Field: kode, nama, biaya_pendaftaran, kuota_mahasiswa
+- Relasi: belongsTo fakultas
 
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Login successful",
-  "data": {
-    "user": {...},
-    "token": "your-api-token"
-  }
-}
-```
+**calon_mahasiswas**
+- Data pendaftaran calon mahasiswa
+- Status: menunggu_verifikasi, diterima, ditolak
+- Relasi: belongsTo user, program_studi
 
-**Logout**
-```http
-POST /api/v1/logout
-Authorization: Bearer {token}
-```
+**pembayarans**
+- Data pembayaran pendaftaran
+- Status: pending, lunas, gagal
+- Relasi: belongsTo calon_mahasiswa, program_studi
 
-### Protected Endpoints
+### Stored Procedures
 
-Semua endpoint berikut memerlukan header:
-```
-Authorization: Bearer {your-api-token}
-```
+1. `sp_laporan_pendaftaran` - Laporan pendaftaran dengan filter
+2. `sp_statistik_pendaftaran` - Statistik pendaftaran
+3. `sp_laporan_pembayaran` - Laporan pembayaran dengan filter
+4. `sp_statistik_pembayaran` - Statistik pembayaran & pendapatan
+5. `sp_laporan_pendaftaran_per_prodi` - Laporan per program studi
+6. `sp_laporan_pembayaran_per_prodi` - Laporan pembayaran per prodi
+7. `sp_dashboard_statistics` - Statistik dashboard admin
 
-**Get Current User**
-```http
-GET /api/v1/user
-```
-
-**Users (Admin only)**
-```http
-GET    /api/v1/users
-POST   /api/v1/users
-GET    /api/v1/users/{id}
-PUT    /api/v1/users/{id}
-DELETE /api/v1/users/{id}
-```
-
-**Products (Admin & Operator)**
-```http
-GET    /api/v1/produk
-POST   /api/v1/produk
-GET    /api/v1/produk/{id}
-PUT    /api/v1/produk/{id}
-DELETE /api/v1/produk/{id}
-```
-
-## Project Structure
+## 🗂️ Struktur Project
 
 ```
 app/
 ├── Http/
 │   ├── Controllers/
-│   │   ├── Api/V1/          # API Controllers
-│   │   ├── ProdukController.php
-│   │   └── UserManajemenController.php
+│   │   ├── Auth/                    # Authentication controllers
+│   │   ├── CalonMahasiswaController.php
+│   │   ├── FakultasController.php
+│   │   ├── ProgramStudiController.php
+│   │   ├── PembayaranController.php
+│   │   ├── PembayaranAdminController.php
+│   │   ├── LaporanController.php
+│   │   ├── UserManajemenController.php
+│   │   └── RegisterCalonMahasiswaController.php
 │   ├── Middleware/
 │   │   ├── AdminMiddleware.php
 │   │   └── OperatorMiddleware.php
-│   └── Resources/           # API Resources
+│   └── Requests/
+│       └── ProfileUpdateRequest.php
 ├── Models/
-├── Traits/
-│   └── HasActivityLog.php   # Activity logging trait
-└── ...
+│   ├── User.php
+│   ├── Fakultas.php
+│   ├── ProgramStudi.php
+│   ├── CalonMahasiswa.php
+│   └── Pembayaran.php
+└── Traits/
+    └── HasActivityLog.php
 
-routes/
-├── api.php                  # API routes (v1)
-├── web.php                  # Web routes
-└── ...
+database/
+├── migrations/
+│   ├── create_fakultas_table.php
+│   ├── create_program_studis_table.php
+│   ├── create_calon_mahasiswas_table.php
+│   └── create_pembayarans_table.php
+├── seeders/
+│   └── DatabaseSeeder.php
+└── stored_procedures.sql
 
 resources/
 ├── views/
-│   ├── produk/
-│   ├── userManajemen/
-│   └── ...
+│   ├── auth/
+│   │   ├── login.blade.php
+│   │   └── register-mahasiswa.blade.php
+│   ├── dashboard.blade.php
+│   ├── fakultas/
+│   ├── program_studi/
+│   ├── pendaftaran/
+│   ├── pembayaran/
+│   ├── admin/
+│   │   ├── pembayaran/
+│   │   └── laporan/
+│   └── layouts/
 └── ...
+
+routes/
+├── web.php
+└── auth.php
 ```
 
-## Middleware
+## 🔐 Middleware & Authorization
 
 ### Admin Middleware
 Hanya user dengan role `administrator` yang dapat mengakses.
 
 ```php
 Route::middleware('admin')->group(function () {
-    // Admin only routes
+    Route::resource('fakultas', FakultasController::class);
+    Route::resource('prodi', ProgramStudiController::class);
+    // ...
 });
 ```
 
@@ -227,51 +247,80 @@ User dengan role `administrator` atau `operator` dapat mengakses.
 
 ```php
 Route::middleware('operator')->group(function () {
-    // Admin & Operator routes
+    Route::get('/pendaftaran', [CalonMahasiswaController::class, 'index']);
+    // ...
 });
 ```
 
-## Activity Logging
+## 📝 Format Kode Otomatis
 
-Gunakan trait `HasActivityLog` untuk logging aktivitas:
+- **Kode Pendaftaran:** PMB + Tahun + 4 digit (contoh: PMB20260001)
+- **Kode Pembayaran:** PAY + Tahun + 4 digit (contoh: PAY20260001)
 
-```php
-use App\Traits\HasActivityLog;
+## 🎨 Fitur UI/UX
 
-class YourController extends Controller
-{
-    use HasActivityLog;
+- Responsive design untuk desktop & mobile
+- Gradient background dengan tema biru
+- Modal-based forms untuk CRUD operations
+- Toast notifications untuk feedback
+- Loading states & error handling
+- Print-friendly report pages
+- Icon graduation cap sebagai logo
 
-    public function store(Request $request)
-    {
-        // Your code...
-        
-        self::logActivity('create', 'Created item: ' . $item->name, [
-            'item_id' => $item->id
-        ]);
-    }
-}
-```
+## 📄 Dokumentasi Lengkap
 
-Log akan tersimpan di `storage/logs/laravel.log`.
+Untuk dokumentasi lengkap, lihat:
+- **MANUAL-BOOK.md** - Panduan pengguna lengkap
+- **PENGEMBANGAN.md** - Rencana pengembangan sistem
 
-## Development
+## 🚀 Development
 
-### Build for production
+### Build untuk production
 ```bash
 npm run build
 ```
 
-### Run tests
+### Clear cache
 ```bash
-php artisan test
+php artisan cache:clear
+php artisan view:clear
+php artisan config:clear
 ```
 
-### Code formatting
+### Run migrations fresh
 ```bash
-./vendor/bin/pint
+php artisan migrate:fresh --seed
 ```
 
-## License
+## 🔧 Troubleshooting
+
+### Error: Illegal mix of collations
+Pastikan database menggunakan collation `utf8mb4_unicode_ci`:
+```sql
+ALTER DATABASE pmb_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### Storage link tidak berfungsi
+```bash
+php artisan storage:link
+```
+
+### Permission error pada storage
+```bash
+chmod -R 775 storage
+chmod -R 775 bootstrap/cache
+```
+
+## 📞 Support
+
+Untuk bantuan lebih lanjut:
+- Email: support@pmb.ac.id
+- Dokumentasi: Lihat MANUAL-BOOK.md
+
+## 📜 License
 
 MIT License
+
+---
+
+**© 2026 Sistem Informasi PMB. All Rights Reserved.**

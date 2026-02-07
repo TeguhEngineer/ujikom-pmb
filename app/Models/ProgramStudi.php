@@ -12,6 +12,7 @@ class ProgramStudi extends Model
         'kode_program_studi',
         'nama_program_studi',
         'fakultas_id',
+        'biaya_pendaftaran',
         'kuota_mahasiswa',
     ];
 
