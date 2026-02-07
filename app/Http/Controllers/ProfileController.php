@@ -34,7 +34,9 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('profile.index')->with('status', 'profile-updated');
+        return Redirect::route('profile.index')
+            ->with('status', 'profile-updated')
+            ->with('success', 'Profil berhasil diperbarui!');
     }
 
     /**
