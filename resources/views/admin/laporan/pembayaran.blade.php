@@ -154,15 +154,15 @@
                                 </td>
                                 <td class="p-3">
                                     <div>
-                                        <div class="font-medium">{{ $item->calonMahasiswa->nama_lengkap }}</div>
-                                        <div class="text-sm text-gray-500">{{ $item->calonMahasiswa->kode_pendaftaran }}</div>
+                                        <div class="font-medium">{{ $item->nama_lengkap }}</div>
+                                        <div class="text-sm text-gray-500">{{ $item->kode_pendaftaran }}</div>
                                     </div>
                                 </td>
-                                <td class="p-3">{{ $item->programStudi->nama_program_studi }}</td>
+                                <td class="p-3">{{ $item->nama_program_studi }}</td>
                                 <td class="p-3">
                                     <span class="font-medium text-green-600">Rp {{ number_format($item->jumlah_pembayaran, 0, ',', '.') }}</span>
                                 </td>
-                                <td class="p-3">{{ $item->tanggal_pembayaran->format('d/m/Y') }}</td>
+                                <td class="p-3">{{ \Carbon\Carbon::parse($item->tanggal_pembayaran)->format('d/m/Y') }}</td>
                                 <td class="p-3">
                                     @if($item->status_pembayaran === 'pending')
                                         <span class="px-2.5 py-0.5 text-xs rounded-full bg-yellow-100 text-yellow-800">Pending</span>

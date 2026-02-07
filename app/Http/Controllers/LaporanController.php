@@ -7,6 +7,7 @@ use App\Models\Pembayaran;
 use App\Models\ProgramStudi;
 use App\Models\Fakultas;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class LaporanController extends Controller
 {
@@ -15,41 +16,29 @@ class LaporanController extends Controller
         $programStudis = ProgramStudi::all();
         $fakultas = Fakultas::all();
 
-        $query = CalonMahasiswa::with('programStudi.fakultas');
+        // Gunakan Stored Procedure untuk mengambil data
+        $data = DB::select('CALL sp_laporan_pendaftaran(?, ?, ?, ?, ?)', [
+            $request->status,
+            $request->fakultas_id,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by status
-        if ($request->status) {
-            $query->where('status', $request->status);
-        }
+        // Gunakan Stored Procedure untuk statistik
+        $statsResult = DB::select('CALL sp_statistik_pendaftaran(?, ?, ?, ?, ?)', [
+            $request->status,
+            $request->fakultas_id,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by program studi
-        if ($request->program_studi_id) {
-            $query->where('program_studi_id', $request->program_studi_id);
-        }
-
-        // Filter by fakultas
-        if ($request->fakultas_id) {
-            $query->whereHas('programStudi', function($q) use ($request) {
-                $q->where('fakultas_id', $request->fakultas_id);
-            });
-        }
-
-        // Filter by date range
-        if ($request->tanggal_dari) {
-            $query->whereDate('created_at', '>=', $request->tanggal_dari);
-        }
-        if ($request->tanggal_sampai) {
-            $query->whereDate('created_at', '<=', $request->tanggal_sampai);
-        }
-
-        $data = $query->orderBy('created_at', 'desc')->get();
-
-        // Statistics
         $stats = [
-            'total' => $data->count(),
-            'pending' => $data->where('status', 'pending')->count(),
-            'diterima' => $data->where('status', 'diterima')->count(),
-            'ditolak' => $data->where('status', 'ditolak')->count(),
+            'total' => $statsResult[0]->total ?? 0,
+            'pending' => $statsResult[0]->pending ?? 0,
+            'diterima' => $statsResult[0]->diterima ?? 0,
+            'ditolak' => $statsResult[0]->ditolak ?? 0,
         ];
 
         return view('admin.laporan.pendaftaran', compact('data', 'stats', 'programStudis', 'fakultas'));
@@ -59,35 +48,28 @@ class LaporanController extends Controller
     {
         $programStudis = ProgramStudi::all();
 
-        $query = Pembayaran::with('calonMahasiswa', 'programStudi');
+        // Gunakan Stored Procedure untuk mengambil data
+        $data = DB::select('CALL sp_laporan_pembayaran(?, ?, ?, ?)', [
+            $request->status_pembayaran,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by status
-        if ($request->status_pembayaran) {
-            $query->where('status_pembayaran', $request->status_pembayaran);
-        }
+        // Gunakan Stored Procedure untuk statistik
+        $statsResult = DB::select('CALL sp_statistik_pembayaran(?, ?, ?, ?)', [
+            $request->status_pembayaran,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by program studi
-        if ($request->program_studi_id) {
-            $query->where('program_studi_id', $request->program_studi_id);
-        }
-
-        // Filter by date range
-        if ($request->tanggal_dari) {
-            $query->whereDate('tanggal_pembayaran', '>=', $request->tanggal_dari);
-        }
-        if ($request->tanggal_sampai) {
-            $query->whereDate('tanggal_pembayaran', '<=', $request->tanggal_sampai);
-        }
-
-        $data = $query->orderBy('tanggal_pembayaran', 'desc')->get();
-
-        // Statistics
         $stats = [
-            'total' => $data->count(),
-            'pending' => $data->where('status_pembayaran', 'pending')->count(),
-            'lunas' => $data->where('status_pembayaran', 'lunas')->count(),
-            'gagal' => $data->where('status_pembayaran', 'gagal')->count(),
-            'total_nominal' => $data->where('status_pembayaran', 'lunas')->sum('jumlah_pembayaran'),
+            'total' => $statsResult[0]->total ?? 0,
+            'pending' => $statsResult[0]->pending ?? 0,
+            'lunas' => $statsResult[0]->lunas ?? 0,
+            'gagal' => $statsResult[0]->gagal ?? 0,
+            'total_nominal' => $statsResult[0]->total_lunas ?? 0,
         ];
 
         return view('admin.laporan.pembayaran', compact('data', 'stats', 'programStudis'));
@@ -95,41 +77,29 @@ class LaporanController extends Controller
 
     public function printPendaftaran(Request $request)
     {
-        $query = CalonMahasiswa::with('programStudi.fakultas');
+        // Gunakan Stored Procedure untuk mengambil data
+        $data = DB::select('CALL sp_laporan_pendaftaran(?, ?, ?, ?, ?)', [
+            $request->status,
+            $request->fakultas_id,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by status
-        if ($request->status) {
-            $query->where('status', $request->status);
-        }
+        // Gunakan Stored Procedure untuk statistik
+        $statsResult = DB::select('CALL sp_statistik_pendaftaran(?, ?, ?, ?, ?)', [
+            $request->status,
+            $request->fakultas_id,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by program studi
-        if ($request->program_studi_id) {
-            $query->where('program_studi_id', $request->program_studi_id);
-        }
-
-        // Filter by fakultas
-        if ($request->fakultas_id) {
-            $query->whereHas('programStudi', function($q) use ($request) {
-                $q->where('fakultas_id', $request->fakultas_id);
-            });
-        }
-
-        // Filter by date range
-        if ($request->tanggal_dari) {
-            $query->whereDate('created_at', '>=', $request->tanggal_dari);
-        }
-        if ($request->tanggal_sampai) {
-            $query->whereDate('created_at', '<=', $request->tanggal_sampai);
-        }
-
-        $data = $query->orderBy('created_at', 'desc')->get();
-
-        // Statistics
         $stats = [
-            'total' => $data->count(),
-            'pending' => $data->where('status', 'pending')->count(),
-            'diterima' => $data->where('status', 'diterima')->count(),
-            'ditolak' => $data->where('status', 'ditolak')->count(),
+            'total' => $statsResult[0]->total ?? 0,
+            'pending' => $statsResult[0]->pending ?? 0,
+            'diterima' => $statsResult[0]->diterima ?? 0,
+            'ditolak' => $statsResult[0]->ditolak ?? 0,
         ];
 
         $filters = [
@@ -145,35 +115,28 @@ class LaporanController extends Controller
 
     public function printPembayaran(Request $request)
     {
-        $query = Pembayaran::with('calonMahasiswa', 'programStudi');
+        // Gunakan Stored Procedure untuk mengambil data
+        $data = DB::select('CALL sp_laporan_pembayaran(?, ?, ?, ?)', [
+            $request->status_pembayaran,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by status
-        if ($request->status_pembayaran) {
-            $query->where('status_pembayaran', $request->status_pembayaran);
-        }
+        // Gunakan Stored Procedure untuk statistik
+        $statsResult = DB::select('CALL sp_statistik_pembayaran(?, ?, ?, ?)', [
+            $request->status_pembayaran,
+            $request->program_studi_id,
+            $request->tanggal_dari,
+            $request->tanggal_sampai
+        ]);
 
-        // Filter by program studi
-        if ($request->program_studi_id) {
-            $query->where('program_studi_id', $request->program_studi_id);
-        }
-
-        // Filter by date range
-        if ($request->tanggal_dari) {
-            $query->whereDate('tanggal_pembayaran', '>=', $request->tanggal_dari);
-        }
-        if ($request->tanggal_sampai) {
-            $query->whereDate('tanggal_pembayaran', '<=', $request->tanggal_sampai);
-        }
-
-        $data = $query->orderBy('tanggal_pembayaran', 'desc')->get();
-
-        // Statistics
         $stats = [
-            'total' => $data->count(),
-            'pending' => $data->where('status_pembayaran', 'pending')->count(),
-            'lunas' => $data->where('status_pembayaran', 'lunas')->count(),
-            'gagal' => $data->where('status_pembayaran', 'gagal')->count(),
-            'total_nominal' => $data->where('status_pembayaran', 'lunas')->sum('jumlah_pembayaran'),
+            'total' => $statsResult[0]->total ?? 0,
+            'pending' => $statsResult[0]->pending ?? 0,
+            'lunas' => $statsResult[0]->lunas ?? 0,
+            'gagal' => $statsResult[0]->gagal ?? 0,
+            'total_nominal' => $statsResult[0]->total_lunas ?? 0,
         ];
 
         $filters = [

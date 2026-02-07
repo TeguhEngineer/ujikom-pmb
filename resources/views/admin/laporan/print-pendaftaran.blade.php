@@ -273,8 +273,8 @@
                 <td style="text-align: center;">{{ $index + 1 }}</td>
                 <td>{{ $item->kode_pendaftaran }}</td>
                 <td>{{ $item->nama_lengkap }}</td>
-                <td>{{ $item->programStudi->nama_program_studi }}</td>
-                <td>{{ $item->created_at->format('d/m/Y') }}</td>
+                <td>{{ $item->nama_program_studi }}</td>
+                <td>{{ \Carbon\Carbon::parse($item->tanggal_daftar)->format('d/m/Y') }}</td>
                 <td>
                     @if($item->status === 'pending')
                         <span class="status-badge status-pending">Pending</span>

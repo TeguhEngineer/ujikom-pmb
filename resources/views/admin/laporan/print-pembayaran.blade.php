@@ -289,8 +289,8 @@
             <tr>
                 <td style="text-align: center;">{{ $index + 1 }}</td>
                 <td>{{ $item->kode_pembayaran }}</td>
-                <td>{{ $item->calonMahasiswa->nama_lengkap }}</td>
-                <td>{{ $item->programStudi->nama_program_studi }}</td>
+                <td>{{ $item->nama_lengkap }}</td>
+                <td>{{ $item->nama_program_studi }}</td>
                 <td>{{ \Carbon\Carbon::parse($item->tanggal_pembayaran)->format('d/m/Y') }}</td>
                 <td>{{ ucfirst($item->metode_pembayaran) }}</td>
                 <td class="text-right">Rp {{ number_format($item->jumlah_pembayaran, 0, ',', '.') }}</td>
@@ -310,10 +310,10 @@
             </tr>
             @endforelse
             
-            @if($data->count() > 0)
+            @if(count($data) > 0)
             <tr class="total-row">
                 <td colspan="6" class="text-right"><strong>TOTAL KESELURUHAN:</strong></td>
-                <td class="text-right"><strong>Rp {{ number_format($data->sum('jumlah_pembayaran'), 0, ',', '.') }}</strong></td>
+                <td class="text-right"><strong>Rp {{ number_format(array_sum(array_column($data, 'jumlah_pembayaran')), 0, ',', '.') }}</strong></td>
                 <td></td>
             </tr>
             <tr class="total-row">

@@ -153,9 +153,9 @@
                                     <span class="font-medium">{{ $item->kode_pendaftaran }}</span>
                                 </td>
                                 <td class="p-3">{{ $item->nama_lengkap }}</td>
-                                <td class="p-3">{{ $item->programStudi->nama_program_studi }}</td>
-                                <td class="p-3">{{ $item->programStudi->fakultas->nama_fakultas }}</td>
-                                <td class="p-3">{{ $item->created_at->format('d/m/Y') }}</td>
+                                <td class="p-3">{{ $item->nama_program_studi }}</td>
+                                <td class="p-3">{{ $item->nama_fakultas }}</td>
+                                <td class="p-3">{{ \Carbon\Carbon::parse($item->tanggal_daftar)->format('d/m/Y') }}</td>
                                 <td class="p-3">
                                     @if($item->status === 'pending')
                                         <span class="px-2.5 py-0.5 text-xs rounded-full bg-yellow-100 text-yellow-800">Pending</span>
