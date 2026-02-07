@@ -73,8 +73,11 @@ class RegisterCalonMahasiswaController extends Controller
                 'role' => 'user',
             ]);
 
-            // Generate kode pendaftaran
-            $validateData['kode_pendaftaran'] = 'PMB' . date('Y') . str_pad(CalonMahasiswa::count() + 1, 4, '0', STR_PAD_LEFT);
+            // Generate kode pendaftaran - menggunakan max id untuk menghindari duplikasi
+            $lastId = CalonMahasiswa::max('id') ?? 0;
+            $kode_pendaftaran = 'PMB' . date('Y') . str_pad($lastId + 1, 4, '0', STR_PAD_LEFT);
+            
+            $validateData['kode_pendaftaran'] = $kode_pendaftaran;
             $validateData['user_id'] = $user->id;
 
             // Remove password from data before creating calon mahasiswa
@@ -89,7 +92,7 @@ class RegisterCalonMahasiswaController extends Controller
             Auth::login($user);
 
             return redirect()->route('dashboard')
-                ->with('success', 'Pendaftaran berhasil! Kode pendaftaran Anda: ' . $validateData['kode_pendaftaran'])
+                ->with('success', 'Pendaftaran berhasil! Kode pendaftaran Anda: ' . $kode_pendaftaran)
                 ->with('show_card', true)
                 ->with('calon_mahasiswa_id', $calonMahasiswa->id);
 
