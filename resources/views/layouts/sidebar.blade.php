@@ -1,11 +1,15 @@
 <!-- Logo -->
 <div class="flex items-center justify-between px-6 py-5">
     <div class="text-indigo-700 text-2xl font-bold flex items-center">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        {{-- <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-        </svg>
-        <span class="ml-2">Admin.</span>
+        </svg> --}}
+        @if (Auth::user()->role === 'administrator')
+        <span class="ml-2">Admin PMB</span>
+        @elseif (Auth::user()->role === 'user')
+        <span class="ml-2">Portal PMB</span>
+        @endif
     </div>
     <button onclick="toggleSidebar()" class="md:hidden text-gray-600">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
