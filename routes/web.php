@@ -38,6 +38,8 @@ Route::middleware('auth')->group(function () {
         // Laporan routes
         Route::get('/laporan/pendaftaran', [LaporanController::class, 'pendaftaran'])->name('laporan.pendaftaran');
         Route::get('/laporan/pembayaran', [LaporanController::class, 'pembayaran'])->name('laporan.pembayaran');
+        Route::get('/laporan/pendaftaran/print', [LaporanController::class, 'printPendaftaran'])->name('laporan.pendaftaran.print');
+        Route::get('/laporan/pembayaran/print', [LaporanController::class, 'printPembayaran'])->name('laporan.pembayaran.print');
     });
 
     // User & Admin routes

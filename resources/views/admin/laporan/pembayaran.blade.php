@@ -122,10 +122,10 @@
                     <a href="{{ route('laporan.pembayaran') }}" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
                         Reset
                     </a>
-                    <button type="button" onclick="window.print()" class="ml-auto px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                    <a href="{{ route('laporan.pembayaran.print', request()->all()) }}" target="_blank" class="ml-auto px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center">
                         <i class="fi fi-rs-print mr-2"></i>
-                        Cetak
-                    </button>
+                        Cetak Laporan
+                    </a>
                 </div>
             </form>
         </div>
