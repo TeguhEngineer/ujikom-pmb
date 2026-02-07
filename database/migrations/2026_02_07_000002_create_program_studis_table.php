@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('kode_program_studi', 10);
             $table->string('nama_program_studi', 100);
-            $table->foreignId('kode_fakultas', 10)->constrained('fakultas')->cascadeOnDelete();
+            $table->foreignId('fakultas_id')->constrained('fakultas')->cascadeOnDelete();
             $table->integer('kuota_mahasiswa')->default(0);
             $table->timestamps();
         });

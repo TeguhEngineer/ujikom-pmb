@@ -7,7 +7,9 @@
 
         <div class="flex gap-2 items-center">
             <i class="fi fi-rs-home text-sm"></i>
-            <a href="" class="text-gray-800 text-sm gap-2">Index</a>
+            <a href="{{ route('dashboard') }}" class="text-gray-800 text-sm gap-2">Dashboard</a>
+            <span class="text-gray-400">/</span>
+            <span class="text-gray-600 text-sm">Produk</span>
         </div>
     </x-slot>
 
@@ -51,6 +53,18 @@
                 </button>
             </div>
         </div>
+
+        @if (session('success'))
+            <div class="p-4">
+                <x-toast-success>{{ session('success') }}</x-toast-success>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="p-4">
+                <x-toast-danger>{{ session('error') }}</x-toast-danger>
+            </div>
+        @endif
 
         <!-- Modal Add Produk-->
         <div id="addModal" class="fixed inset-0 z-50 hidden overflow-y-auto">

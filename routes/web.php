@@ -3,6 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserManajemenController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\FakultasController;
+use App\Http\Controllers\ProgramStudiController;
+use App\Http\Controllers\CalonMahasiswaController;
+use App\Http\Controllers\RegisterCalonMahasiswaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,11 +22,16 @@ Route::middleware('auth')->group(function () {
     Route::middleware('admin')->group(function () {
         // Route::get('user/export-xls', [UserManajemenController::class, 'exportExcel'])->name('user.export-xls');
         Route::resource('/user-manajemen', UserManajemenController::class);
+        Route::resource('/fakultas', FakultasController::class);
+        Route::resource('/prodi', ProgramStudiController::class);
+        Route::resource('/pendaftaran', CalonMahasiswaController::class);
     });
 
     // User & Admin routes
     Route::middleware('user')->group(function () {
         Route::resource('/produk', ProdukController::class);
+        Route::get('/mahasiswa/register', [RegisterCalonMahasiswaController::class, 'create'])->name('mahasiswa.register');
+        Route::post('/mahasiswa/register', [RegisterCalonMahasiswaController::class, 'store'])->name('mahasiswa.register.store');
     });
 
     // Profile routes (all authenticated users)
@@ -32,3 +41,4 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+require __DIR__ . '/test.php';

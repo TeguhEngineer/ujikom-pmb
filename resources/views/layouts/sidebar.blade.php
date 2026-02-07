@@ -59,6 +59,20 @@
                     class="fi fi-{{ request()->is('produk*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
                 <span class="ml-3 font-medium">Produk</span>
             </a>
+            <!-- Submenu Fakultas -->
+            <a href="{{ route('fakultas.index') }}"
+                class="flex items-center px-4 py-2 {{ request()->is('fakultas*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">
+                <i
+                    class="fi fi-{{ request()->is('fakultas*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
+                <span class="ml-3 font-medium">Fakultas</span>
+            </a>
+            <!-- Submenu Prodi -->
+            <a href="{{ route('prodi.index') }}"
+                class="flex items-center px-4 py-2 {{ request()->is('prodi*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">
+                <i
+                    class="fi fi-{{ request()->is('prodi*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
+                <span class="ml-3 font-medium">Prodi</span>
+            </a>
 
             <!-- Submenu Manajemen User (Admin Only) -->
             @if (Auth::user()->role === 'administrator')
@@ -70,5 +84,18 @@
                 </a>
             @endif
         </div>
+    </div>
+
+     <!-- Dashboard -->
+    <div class="flex items-center mr-4">
+        @if (request()->is('dashboard*'))
+            <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
+        @endif
+
+        <a href="/dashboard"
+            class="flex items-center flex-1 px-4 py-3 {{ request()->is('dashboard*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3">
+            <i class="fi fi-rs-home text-lg leading-none relative top-0.5"></i>
+            <span class="ml-3 font-medium">Dashboard</span>
+        </a>
     </div>
 </nav>
