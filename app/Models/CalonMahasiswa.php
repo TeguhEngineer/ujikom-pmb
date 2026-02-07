@@ -40,6 +40,11 @@ class CalonMahasiswa extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    public function pembayaran()
+    {
+        return $this->hasOne(Pembayaran::class, 'calon_mahasiswa_id');
+    }
+
     public static function generateKodePendaftaran()
     {
         $year = date('Y');

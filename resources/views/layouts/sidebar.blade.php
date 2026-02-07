@@ -99,5 +99,38 @@
                 <span class="ml-3 font-medium">Pendaftaran Mahasiswa</span>
             </a>
         </div>
+
+        <div class="flex items-center mr-4">
+            @if (request()->is('pembayaran-admin*'))
+                <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
+            @endif
+
+            <a href="{{ route('pembayaran-admin.index') }}"
+                class="flex items-center flex-1 px-4 py-3 {{ request()->is('pembayaran-admin*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3">
+                <i class="fi fi-rs-money text-lg leading-none relative top-0.5"></i>
+                <span class="ml-3 font-medium">Pembayaran</span>
+            </a>
+        </div>
+    @endif
+
+    <!-- Pembayaran (User Only - jika status diterima) -->
+    @if (Auth::user()->role === 'user')
+        @php
+            $calonMahasiswaMenu = \App\Models\CalonMahasiswa::where('user_id', Auth::id())->first();
+        @endphp
+        
+        @if($calonMahasiswaMenu && $calonMahasiswaMenu->status === 'diterima')
+            <div class="flex items-center mr-4">
+                @if (request()->is('pembayaran*'))
+                    <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
+                @endif
+
+                <a href="{{ route('pembayaran.index') }}"
+                    class="flex items-center flex-1 px-4 py-3 {{ request()->is('pembayaran*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3">
+                    <i class="fi fi-rs-money text-lg leading-none relative top-0.5"></i>
+                    <span class="ml-3 font-medium">Pembayaran</span>
+                </a>
+            </div>
+        @endif
     @endif
 </nav>

@@ -110,6 +110,13 @@
                             </div>
 
                             <div>
+                                <x-label for="biaya_pendaftaran" required>Biaya Pendaftaran</x-label>
+                                <x-text-input class="w-full" id="biaya_pendaftaran" name="biaya_pendaftaran" type="number"
+                                    placeholder="500000" value="{{ old('biaya_pendaftaran', 500000) }}" />
+                                <x-error-message for="biaya_pendaftaran" />
+                            </div>
+
+                            <div>
                                 <x-label for="kuota_mahasiswa" required>Kuota Mahasiswa</x-label>
                                 <x-text-input class="w-full" id="kuota_mahasiswa" name="kuota_mahasiswa" type="number"
                                     placeholder="0" value="{{ old('kuota_mahasiswa', 0) }}" />
@@ -136,6 +143,7 @@
                             <th scope="col" class="p-3">Kode</th>
                             <th scope="col" class="p-3">Nama Program Studi</th>
                             <th scope="col" class="p-3">Fakultas</th>
+                            <th scope="col" class="p-3">Biaya Pendaftaran</th>
                             <th scope="col" class="p-3">Kuota</th>
                             <th scope="col" class="p-3">Aksi</th>
                         </tr>
@@ -150,6 +158,9 @@
                                 <td class="p-3">{{ $data->nama_program_studi }}</td>
                                 <td class="p-3">
                                     <span class="text-sm text-gray-600">{{ $data->fakultas->nama_fakultas ?? '-' }}</span>
+                                </td>
+                                <td class="p-3">
+                                    <span class="font-medium text-green-600">Rp {{ number_format($data->biaya_pendaftaran, 0, ',', '.') }}</span>
                                 </td>
                                 <td class="p-3">
                                     <span class="px-2.5 py-0.5 text-xs rounded-full bg-blue-100 text-blue-800">
@@ -213,6 +224,13 @@
                                                         @endforeach
                                                     </x-select-input>
                                                     <x-error-message for="fakultas_id" />
+                                                </div>
+
+                                                <div>
+                                                    <x-label for="biaya_pendaftaran" required>Biaya Pendaftaran</x-label>
+                                                    <x-text-input class="w-full" id="biaya_pendaftaran" name="biaya_pendaftaran"
+                                                        type="number" value="{{ old('biaya_pendaftaran', $data->biaya_pendaftaran) }}" />
+                                                    <x-error-message for="biaya_pendaftaran" />
                                                 </div>
 
                                                 <div>

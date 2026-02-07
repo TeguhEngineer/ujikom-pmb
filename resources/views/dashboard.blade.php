@@ -107,10 +107,86 @@
     <!-- Dashboard untuk User/Mahasiswa -->
     @if(Auth::user()->role === 'user')
         @php
-            $calonMahasiswa = \App\Models\CalonMahasiswa::where('user_id', Auth::id())->with('programStudi.fakultas')->first();
+            $calonMahasiswa = \App\Models\CalonMahasiswa::where('user_id', Auth::id())->with('programStudi.fakultas', 'pembayaran')->first();
         @endphp
 
-        @if($calonMahasiswa)
+        @if(!$calonMahasiswa)
+            <!-- Data Pendaftaran Tidak Ditemukan -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
+                <i class="fi fi-rs-exclamation text-4xl text-yellow-600 mb-3"></i>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Data Pendaftaran Tidak Ditemukan</h3>
+                <p class="text-gray-600 mb-4">Akun Anda belum terhubung dengan data pendaftaran mahasiswa.</p>
+                <p class="text-sm text-gray-500">Silakan hubungi administrator jika Anda merasa ini adalah kesalahan.</p>
+            </div>
+        @else
+            <!-- Notifikasi Pembayaran -->
+            @if($calonMahasiswa->status === 'diterima')
+                @php
+                    $pembayaran = $calonMahasiswa->pembayaran;
+                @endphp
+
+                @if(!$pembayaran)
+                    <!-- Belum bayar -->
+                    <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fi fi-rs-exclamation text-2xl text-yellow-600 mr-3"></i>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-yellow-800">Silakan Lakukan Pembayaran</h3>
+                                    <p class="text-sm text-yellow-700">Selamat! Anda diterima. Segera lakukan pembayaran pendaftaran sebesar <strong>Rp 500.000</strong></p>
+                                </div>
+                            </div>
+                            <a href="{{ route('pembayaran.index') }}" 
+                               class="px-6 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors whitespace-nowrap">
+                                <i class="fi fi-rs-money mr-2"></i>Bayar Sekarang
+                            </a>
+                        </div>
+                    </div>
+                @elseif($pembayaran->status_pembayaran === 'pending')
+                    <!-- Pembayaran pending -->
+                    <div class="mb-6 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
+                        <div class="flex items-center">
+                            <i class="fi fi-rs-info text-2xl text-blue-600 mr-3"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold text-blue-800">Pembayaran Sedang Diverifikasi</h3>
+                                <p class="text-sm text-blue-700">Bukti pembayaran Anda sedang dalam proses verifikasi oleh admin. Mohon tunggu konfirmasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                @elseif($pembayaran->status_pembayaran === 'lunas')
+                    <!-- Pembayaran lunas -->
+                    <div class="mb-6 bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
+                        <div class="flex items-center">
+                            <i class="fi fi-rs-check-circle text-2xl text-green-600 mr-3"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold text-green-800">Pembayaran Lunas</h3>
+                                <p class="text-sm text-green-700">Selamat! Pembayaran Anda telah dikonfirmasi. Terima kasih telah menyelesaikan pembayaran pendaftaran.</p>
+                            </div>
+                        </div>
+                    </div>
+                @elseif($pembayaran->status_pembayaran === 'gagal')
+                    <!-- Pembayaran ditolak -->
+                    <div class="mb-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fi fi-rs-cross-circle text-2xl text-red-600 mr-3"></i>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-red-800">Pembayaran Ditolak</h3>
+                                    <p class="text-sm text-red-700">Mohon maaf, bukti pembayaran Anda ditolak. Silakan upload ulang bukti pembayaran yang benar.</p>
+                                    @if($pembayaran->keterangan)
+                                        <p class="text-sm text-red-600 mt-1"><strong>Alasan:</strong> {{ $pembayaran->keterangan }}</p>
+                                    @endif
+                                </div>
+                            </div>
+                            <a href="{{ route('pembayaran.index') }}" 
+                               class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors whitespace-nowrap">
+                                <i class="fi fi-rs-upload mr-2"></i>Upload Ulang
+                            </a>
+                        </div>
+                    </div>
+                @endif
+            @endif
+
             <!-- Kartu Pendaftaran Mahasiswa -->
             <div class="mb-6">
                 <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-lg shadow-xl overflow-hidden">
@@ -269,12 +345,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        @else
-            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-                <i class="fi fi-rs-exclamation text-4xl text-yellow-600 mb-3"></i>
-                <h3 class="text-lg font-semibold text-gray-800 mb-2">Data Pendaftaran Tidak Ditemukan</h3>
-                <p class="text-gray-600">Silakan hubungi administrator jika Anda merasa ini adalah kesalahan.</p>
             </div>
         @endif
     @endif

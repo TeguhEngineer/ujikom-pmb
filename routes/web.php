@@ -6,6 +6,8 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\FakultasController;
 use App\Http\Controllers\ProgramStudiController;
 use App\Http\Controllers\CalonMahasiswaController;
+use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PembayaranAdminController;
 use App\Http\Controllers\RegisterCalonMahasiswaController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +33,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('/prodi', ProgramStudiController::class);
         Route::resource('/pendaftaran', CalonMahasiswaController::class);
         Route::patch('/pendaftaran/{id}/status', [CalonMahasiswaController::class, 'updateStatus'])->name('pendaftaran.updateStatus');
+        Route::resource('/pembayaran-admin', PembayaranAdminController::class);
     });
 
     // User & Admin routes
@@ -39,6 +42,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/mahasiswa/register', [RegisterCalonMahasiswaController::class, 'create'])->name('mahasiswa.register');
         Route::post('/mahasiswa/register', [RegisterCalonMahasiswaController::class, 'store'])->name('mahasiswa.register.store');
     });
+
+    // Pembayaran routes for user (accessible by all authenticated users)
+    Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
+    Route::post('/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
 
     // Profile routes (all authenticated users)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.index');
