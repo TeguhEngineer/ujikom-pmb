@@ -30,14 +30,14 @@
     </div>
 
     <!-- Data Master Dropdown -->
-    <div x-data="{ open: {{ request()->is('produk*') || request()->is('user-manajemen*') ? 'true' : 'false' }} }" class="flex flex-col mr-4">
+    <div x-data="{ open: {{ request()->is('produk*') || request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('program-studi*') ? 'true' : 'false' }} }" class="flex flex-col mr-4">
         <div class="flex items-center">
-            @if (request()->is('produk*') || request()->is('user-manajemen*'))
+            @if (request()->is('produk*') || request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('program-studi*'))
                 <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
             @endif
 
             <button @click="open = !open"
-                class="flex items-center flex-1 px-4 py-3 {{ request()->is('produk*') || request()->is('user-manajemen*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3 relative">
+                class="flex items-center flex-1 px-4 py-3 {{ request()->is('produk*') || request()->is('user-manajemen*') || request()->is('fakultas*') || request()->is('program-studi*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3 relative">
                 <i class="fi fi-rs-database text-lg leading-none relative top-0.5"></i>
                 <span class="ml-3 font-medium">Data Master</span>
                 <i class="fi text-2xl transition-all duration-200 ml-auto absolute right-4 top-1/2 -translate-y-1/3"
@@ -71,7 +71,7 @@
                 class="flex items-center px-4 py-2 {{ request()->is('prodi*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg">
                 <i
                     class="fi fi-{{ request()->is('prodi*') ? 'ss' : 'rs' }}-circle text-sm leading-none relative top-0.5"></i>
-                <span class="ml-3 font-medium">Prodi</span>
+                <span class="ml-3 font-medium">Program Studi</span>
             </a>
 
             <!-- Submenu Manajemen User (Admin Only) -->
@@ -86,16 +86,18 @@
         </div>
     </div>
 
-     <!-- Dashboard -->
-    <div class="flex items-center mr-4">
-        @if (request()->is('dashboard*'))
-            <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
-        @endif
+     <!-- Pendaftaran -->
+     @if (Auth::user()->role === 'administrator')
+        <div class="flex items-center mr-4">
+            @if (request()->is('pendaftaran*'))
+                <div class="w-[5px] h-12 bg-indigo-700 rounded-r-md"></div>
+            @endif
 
-        <a href="/dashboard"
-            class="flex items-center flex-1 px-4 py-3 {{ request()->is('dashboard*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3">
-            <i class="fi fi-rs-home text-lg leading-none relative top-0.5"></i>
-            <span class="ml-3 font-medium">Dashboard</span>
-        </a>
-    </div>
+            <a href="{{ route('pendaftaran.index') }}"
+                class="flex items-center flex-1 px-4 py-3 {{ request()->is('pendaftaran*') ? 'bg-indigo-100 text-indigo-800' : 'text-gray-500 hover:bg-gray-50' }} rounded-lg ml-3">
+                <i class="fi fi-rs-users text-lg leading-none relative top-0.5"></i>
+                <span class="ml-3 font-medium">Pendaftaran Mahasiswa</span>
+            </a>
+        </div>
+    @endif
 </nav>

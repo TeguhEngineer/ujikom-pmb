@@ -13,6 +13,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Public Registration for Calon Mahasiswa
+Route::get('/register-mahasiswa', [App\Http\Controllers\RegisterCalonMahasiswaController::class, 'create'])->name('register.mahasiswa');
+Route::post('/register-mahasiswa', [App\Http\Controllers\RegisterCalonMahasiswaController::class, 'store'])->name('register.mahasiswa.store');
+Route::get('/register-mahasiswa/success/{id}', [App\Http\Controllers\RegisterCalonMahasiswaController::class, 'success'])->name('register.mahasiswa.success');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -25,6 +30,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('/fakultas', FakultasController::class);
         Route::resource('/prodi', ProgramStudiController::class);
         Route::resource('/pendaftaran', CalonMahasiswaController::class);
+        Route::patch('/pendaftaran/{id}/status', [CalonMahasiswaController::class, 'updateStatus'])->name('pendaftaran.updateStatus');
     });
 
     // User & Admin routes

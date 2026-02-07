@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Laravel</title>
+        <title>Penerimaan Mahasiswa Baru</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -55,6 +55,20 @@
                     </header>
 
                     <main class="mt-6">
+                        <!-- Hero Section for PMB -->
+                        <div class="text-center mb-12">
+                            <h1 class="text-4xl font-bold text-black dark:text-white mb-4">
+                                Penerimaan Mahasiswa Baru
+                            </h1>
+                            <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                                Daftar sekarang dan wujudkan impian pendidikan tinggi Anda
+                            </p>
+                            <a href="{{ route('register.mahasiswa') }}" 
+                               class="inline-block bg-[#FF2D20] hover:bg-[#E02818] text-white font-semibold px-8 py-4 rounded-lg text-lg transition duration-300 shadow-lg">
+                                Daftar Mahasiswa Baru
+                            </a>
+                        </div>
+
                         <div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
                             <a
                                 href="https://laravel.com/docs"

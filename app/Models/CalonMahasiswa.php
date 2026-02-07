@@ -22,6 +22,7 @@ class CalonMahasiswa extends Model
         'email',
         'nama_sekolah',
         'program_studi_id',
+        'status',
     ];
 
     protected $casts = [

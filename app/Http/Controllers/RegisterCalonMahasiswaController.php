@@ -13,7 +13,7 @@ class RegisterCalonMahasiswaController extends Controller
     public function create()
     {
         $programStudis = ProgramStudi::with('fakultas')->get();
-        return view('calon_mahasiswa.register', compact('programStudis'));
+        return view('auth.register-mahasiswa', compact('programStudis'));
     }
 
     public function store(Request $request)
@@ -26,7 +26,7 @@ class RegisterCalonMahasiswaController extends Controller
                 'jenis_kelamin' => 'required|in:L,P',
                 'agama' => 'required|string|max:20',
                 'tempat_lahir' => 'required|string|max:50',
-                'tanggal_lahir' => 'required|date',
+                'tanggal_lahir' => 'required|date|before:today',
                 'no_hp' => 'required|string|max:15',
                 'lulusan_tahun' => 'required|integer|min:1900|max:' . (date('Y') + 1),
                 'email' => 'nullable|email|max:100|unique:calon_mahasiswas,email',
@@ -43,6 +43,7 @@ class RegisterCalonMahasiswaController extends Controller
                 'tempat_lahir.required' => 'Tempat lahir tidak boleh kosong',
                 'tanggal_lahir.required' => 'Tanggal lahir tidak boleh kosong',
                 'tanggal_lahir.date' => 'Format tanggal lahir tidak valid',
+                'tanggal_lahir.before' => 'Tanggal lahir harus sebelum hari ini',
                 'no_hp.required' => 'No HP tidak boleh kosong',
                 'lulusan_tahun.required' => 'Tahun lulusan tidak boleh kosong',
                 'lulusan_tahun.integer' => 'Tahun lulusan harus berupa angka',
@@ -52,12 +53,13 @@ class RegisterCalonMahasiswaController extends Controller
                 'program_studi_id.exists' => 'Program studi tidak valid',
             ]);
 
-            $validateData['kode_pendaftaran'] = CalonMahasiswa::generateKodePendaftaran();
-            
+            // Generate kode pendaftaran
+            $validateData['kode_pendaftaran'] = 'PMB' . date('Y') . str_pad(CalonMahasiswa::count() + 1, 4, '0', STR_PAD_LEFT);
+
             $calonMahasiswa = CalonMahasiswa::create($validateData);
-            
-            return redirect()->route('calon-mahasiswa.register')
-                ->with('success', 'Pendaftaran berhasil! Kode pendaftaran Anda: ' . $calonMahasiswa->kode_pendaftaran);
+
+            return redirect()->route('register.mahasiswa.success', $calonMahasiswa->id)
+                ->with('success', 'Pendaftaran berhasil! Kode pendaftaran Anda: ' . $validateData['kode_pendaftaran']);
         } catch (ValidationException $e) {
             return back()
                 ->withErrors($e->validator)
@@ -66,5 +68,11 @@ class RegisterCalonMahasiswaController extends Controller
             Log::error('Error saat pendaftaran: ' . $th->getMessage());
             return back()->with('error', 'Gagal melakukan pendaftaran: ' . $th->getMessage())->withInput();
         }
+    }
+
+    public function success($id)
+    {
+        $calonMahasiswa = CalonMahasiswa::with('programStudi.fakultas')->findOrFail($id);
+        return view('auth.register-success', compact('calonMahasiswa'));
     }
 }
